@@ -28,6 +28,7 @@ const oauth2Client = new google.auth.OAuth2(
  */
 app.get('/auth/login', (req: Request, res: Response) => {
     const cliPort = req.query.port as string;
+    console.log('CLI Port:', cliPort);
 
     if (!cliPort) {
         return res.status(400).json({ error: 'Missing port query parameter' });
